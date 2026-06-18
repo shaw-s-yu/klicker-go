@@ -1,0 +1,30 @@
+version: 1
+rules:
+  - name: click-start-button
+    when:
+      template: templates/start-button.png
+      threshold: 0.9
+    do:
+      - click:
+          target: center
+          button: left
+      - sleep: 0.5
+
+  - name: dismiss-popup
+    when:
+      template: templates/close-x.png
+      threshold: 0.88
+    do:
+      - click:
+          target: center
+          button: left
+
+  - name: press-enter-on-field
+    when:
+      template: templates/text-field.png
+      threshold: 0.85
+    do:
+      - click:
+          target: center
+      - sleep: 0.2
+      - key_press: enter
